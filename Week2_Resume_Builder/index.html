@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="container">
+
+    <h1>Professional Resume Builder</h1>
+    <p style="text-align:center">Create your professional resume easily</p>
+
+    <div class="builder">
+
+        <section class="form-section">
+            <h2>Enter Your Details</h2>
+
+            <label>Full Name</label>
+            <input id="fullName" placeholder="Enter your name">
+
+            <label>Job Title</label>
+            <input id="jobTitle" placeholder="Example: QA Executive">
+
+            <label>Email</label>
+            <input id="email" type="email" placeholder="Enter email">
+
+            <label>Phone</label>
+            <input id="phone" placeholder="Enter phone number">
+
+            <label>Address</label>
+            <input id="address" placeholder="Enter location">
+
+            <label>Professional Summary</label>
+            <textarea id="summary" placeholder="Write your summary"></textarea>
+
+            <label>Education</label>
+            <textarea id="education" placeholder="Enter education details"></textarea>
+
+            <label>Work Experience</label>
+            <textarea id="experience" placeholder="Enter work experience"></textarea>
+
+            <label>Skills</label>
+            <textarea id="skills" placeholder="Enter your skills"></textarea>
+
+            <label>Projects</label>
+            <textarea id="projects" placeholder="Enter your projects"></textarea>
+
+            <h3>Choose Template</h3>
+            <button onclick="changeTemplate('modern')">Modern</button>
+            <button onclick="changeTemplate('classic')">Classic</button>
+            <button onclick="changeTemplate('simple')">Simple</button>
+
+            <h3>Resume Options</h3>
+            <button onclick="saveResume()">Save Resume</button>
+<button onclick="loadResume()">Load Resume</button>
+<button onclick="saveResume()">Save Resume</button>
+<button onclick="loadResume()">Load Resume</button>
+<button onclick="resetResume()">Reset Resume</button>
+<button onclick="exportResume()">Export JSON</button>
+
+<label for="resumeFile">Import Resume:</label>
+<input
+    type="file"
+    id="resumeFile"
+    accept=".json,application/json"
+    onchange="importResume(event)"
+>
+
+<button onclick="downloadPDF()">Download PDF</button>
+        </section>
+
+        <section class="preview-section">
+            <h2>Live Resume Preview</h2>
+
+            <div id="resume-preview" class="resume modern">
+
+                <h2 id="preview-fullName">Your Name</h2>
+                <p id="preview-jobTitle">Your Job Title</p>
+
+                <p id="preview-email">Your email</p>
+                <p id="preview-phone">Your phone</p>
+                <p id="preview-address">Your address</p>
+
+                <div class="resume-section" data-section="summary">
+    <h3>Professional Summary</h3>
+    <p id="preview-summary">Your summary will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+
+                <div class="resume-section" data-section="education">
+    <h3>Education</h3>
+    <p id="preview-education">Your education will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+                <div class="resume-section" data-section="experience">
+    <h3>Work Experience</h3>
+    <p id="preview-experience">Your experience will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+
+                <div class="resume-section" data-section="skills">
+    <div class="resume-section" data-section="skills">
+    <h3>Skills</h3>
+    <p id="preview-skills">Your skills will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+    <p id="preview-skills">Your skills will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+                <div class="resume-section" data-section="projects">
+    <h3>Projects</h3>
+    <p id="preview-projects">Your projects will appear here.</p>
+    <button onclick="moveSection(this, -1)">Move Up</button>
+    <button onclick="moveSection(this, 1)">Move Down</button>
+</div>
+                <p id="preview-projects">Your projects will appear here.</p>
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

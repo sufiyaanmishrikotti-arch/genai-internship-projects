@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Clipper Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>💼 Job Clipper</h1>
+    <p>Manage your job applications in one place.</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Add a Job</h2>
+
+      <form id="jobForm">
+        <input type="text" id="role" placeholder="Job Role" required>
+        <input type="text" id="company" placeholder="Company Name" required>
+        <input type="url" id="link" placeholder="Job Link">
+        <label for="deadline">Application Deadline</label>
+        <input type="date" id="deadline">
+
+        <button type="submit">Save Job</button>
+      </form>
+    </section>
+
+    <section class="board-section">
+      <div class="board-heading">
+        <h2>Application Board</h2>
+        <input type="search" id="search" placeholder="Search jobs...">
+        <button id="exportBtn">Export CSV</button>
+      </div>
+
+      <div class="board">
+        <div class="column" data-status="Saved">
+          <h3>Saved</h3>
+          <div class="cards"></div>
+        </div>
+
+        <div class="column" data-status="Applied">
+          <h3>Applied</h3>
+          <div class="cards"></div>
+        </div>
+
+        <div class="column" data-status="Interview">
+          <h3>Interview</h3>
+          <div class="cards"></div>
+        </div>
+
+        <div class="column" data-status="Result">
+          <h3>Result</h3>
+          <div class="cards"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Shop Bill Book</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+h1 {
+    color: #173b65;
+    text-align: center;
+}
+
+h2, h3 {
+    color: #24476b;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #104b7a;
+}
+
+#bill {
+    background: white;
+    padding: 20px 35px;
+    border-radius: 8px;
+}
+
+#total {
+    color: #087443;
+    font-size: 25px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>My Shop Bill Book</h1>
+<div id="shopDetails"></div>
+<h2>Create New Bill</h2>
+
+<label>Shop Name:</label>
+<input id="shop" type="text" placeholder="Enter shop name">
+<input id="phone" type="tel" placeholder="Enter shop phone number">
+<input id="address" type="text" placeholder="Enter shop address">
+
+<h3>Item Details</h3>
+
+<input id="item" type="text" placeholder="Item name">
+<input id="price" type="number" placeholder="Price">
+<input id="quantity" type="number" placeholder="Quantity">
+
+<button onclick="addItem()">Add Item</button>
+
+<h3>Bill Items</h3>
+
+<ul id="bill"></ul>
+
+<h3>Discount (%)</h3>
+<input id="discount" type="number" placeholder="Enter discount percentage" value="0">
+<input id="tax" type="number" placeholder="Enter GST percentage" value="0">
+<h2>Subtotal: ₹<span id="subtotal">0</span></h2>
+<h2>Discount Amount: ₹<span id="discountAmount">0</span></h2>
+<h2>Final Total: ₹<span id="total">0</span></h2>
+<h2>GST Amount: ₹<span id="taxAmount">0</span></h2>
+<button onclick="newBill()">New Bill</button>
+<button onclick="window.print()">Print / Save PDF</button>
+<button onclick="shareBill()">Share Bill</button>
+<h2>Demo QR Code</h2>
+<p>For project demonstration only. No real payment.</p>
+<div id="qrcode"></div>
+<button onclick="generateQR()">Generate Demo QR</button>
+<button onclick="saveBill()">Save Bill</button>
+
+<h2>Bill History</h2>
+<div id="history"></div>
+<h2>Today's Sales: ₹<span id="dailyTotal">0</span></h2>
+<script>
+let subtotal = 0;
+
+function addItem() {
+document.getElementById("shopDetails").innerHTML =
+    "<h3>" + document.getElementById("shop").value + "</h3>" +
+    document.getElementById("phone").value + "<br>" +
+    document.getElementById("address").value;
+    let name = document.getElementById("item").value;
+    let price = Number(document.getElementById("price").value);
+    let quantity = Number(document.getElementById("quantity").value);
+
+    if (name === "" || price <= 0 || quantity <= 0) {
+        alert("Please enter valid item details.");
+        return;
+    }
+
+    let amount = price * quantity;
+    subtotal += amount;
+
+    let li = document.createElement("li");
+    li.textContent = name + " - ₹" + price +
+        " × " + quantity + " = ₹" + amount;
+
+    document.getElementById("bill").appendChild(li);
+let discount = Number(document.getElementById("discount").value);
+let discountAmount = subtotal * discount / 100;
+let afterDiscount = subtotal - discountAmount;
+
+let tax = Number(document.getElementById("tax").value);
+let taxAmount = afterDiscount * tax / 100;
+
+let finalTotal = afterDiscount + taxAmount;
+
+document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+document.getElementById("discountAmount").textContent = discountAmount.toFixed(2);
+document.getElementById("taxAmount").textContent = taxAmount.toFixed(2);
+document.getElementById("total").textContent = finalTotal.toFixed(2);
+
+    document.getElementById("item").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("quantity").value = "";
+}
+function newBill() {
+    subtotal = 0;
+
+    document.getElementById("bill").innerHTML = "";
+    document.getElementById("subtotal").textContent = "0";
+    document.getElementById("discountAmount").textContent = "0";
+    document.getElementById("taxAmount").textContent = "0";
+    document.getElementById("total").textContent = "0";
+
+    alert("New bill started!");
+}
+function saveBill() {
+    if (subtotal <= 0) {
+        alert("Please add items before saving.");
+        return;
+    }
+
+    let bill = {
+    date: new Date().toLocaleString(),
+    day: new Date().toLocaleDateString(),
+    total: document.getElementById("total").textContent
+};
+
+    let bills = JSON.parse(localStorage.getItem("bills")) || [];
+
+    bills.push(bill);
+
+    localStorage.setItem("bills", JSON.stringify(bills));
+
+    loadHistory();
+
+    alert("Bill saved successfully!");
+}
+
+function loadHistory() {
+    let bills = JSON.parse(localStorage.getItem("bills")) || [];
+
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+    let today = new Date().toLocaleDateString();
+
+let dailyTotal = bills.reduce(function(sum, bill) {
+    if (bill.day === today) {
+        return sum + Number(bill.total);
+    }
+    return sum;
+}, 0);
+
+document.getElementById("dailyTotal").textContent = dailyTotal.toFixed(2);
+
+    bills.forEach(function(bill, index) {
+        let entry = document.createElement("p");
+        entry.textContent =
+            "Bill " + (index + 1) +
+            " | " + bill.date +
+            " | Total: ₹" + bill.total;
+
+        history.appendChild(entry);
+    });
+}
+
+loadHistory();
+async function shareBill() {
+    let canvas = document.createElement("canvas");
+    let ctx = canvas.getContext("2d");
+
+    canvas.width = 600;
+    canvas.height = 650;
+
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, 600, 650);
+
+    ctx.fillStyle = "#173b65";
+    ctx.font = "bold 30px Arial";
+    ctx.fillText("SHOP BILL", 30, 50);
+
+    ctx.fillStyle = "black";
+    ctx.font = "20px Arial";
+
+    let shop = document.getElementById("shop").value || "My Shop";
+    ctx.fillText(shop, 30, 100);
+
+    ctx.font = "16px Arial";
+    ctx.fillText("Phone: " + document.getElementById("phone").value, 30, 135);
+    ctx.fillText("Address: " + document.getElementById("address").value, 30, 165);
+
+    let y = 220;
+    ctx.font = "18px Arial";
+
+    document.querySelectorAll("#bill li").forEach(function(item) {
+        ctx.fillText(item.textContent, 30, y);
+        y += 35;
+    });
+
+    ctx.fillText("Subtotal: ₹" + document.getElementById("subtotal").textContent, 30, y + 30);
+    ctx.fillText("Discount: ₹" + document.getElementById("discountAmount").textContent, 30, y + 65);
+    ctx.fillText("GST: ₹" + document.getElementById("taxAmount").textContent, 30, y + 100);
+
+    ctx.font = "bold 25px Arial";
+    ctx.fillText("Final Total: ₹" + document.getElementById("total").textContent, 30, y + 150);
+
+    canvas.toBlob(async function(blob) {
+        let file = new File([blob], "shop-bill.png", { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "Shop Bill" });
+        } else {
+            let link = document.createElement("a");
+            link.download = "shop-bill.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+    }, "image/png");
+}
+function generateQR() {
+    document.getElementById("qrcode").innerHTML = "";
+
+    let demoText = "DEMO ONLY - NOT A REAL PAYMENT";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: demoText,
+        width: 180,
+        height: 180
+    });
+}
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function() {
+                console.log("Offline support activated!");
+            })
+            .catch(function(error) {
+                console.log("Service worker error:", error);
+            });
+    });
+}
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function() {
+                console.log("Offline support activated!");
+            })
+            .catch(function(error) {
+                console.log("Service worker error:", error);
+            });
+    });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>

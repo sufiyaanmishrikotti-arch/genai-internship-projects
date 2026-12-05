@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Mock Test Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>CBT Mock Test Engine</h1>
+        <p>Welcome to the Online Mock Examination</p>
+
+        <div class="exam-info">
+            <span>Question: <strong id="question-number">1</strong></span>
+            <span>Time: <strong id="timer">10:00</strong></span>
+            <span>Score: <strong id="score">0</strong></span>
+        </div>
+
+        <div class="question-box">
+            <h2 id="question">Question will appear here</h2>
+            <div id="options"></div>
+        </div>
+
+        <div class="navigation">
+            <button id="previous-btn">Previous</button>
+            <button id="next-btn">Next</button>
+            <button id="submit-btn">Submit Test</button>
+        </div>
+
+        <div id="result" class="result"></div>
+        <div id="review"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

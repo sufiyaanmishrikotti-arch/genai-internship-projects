@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+}
+
+.builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-section,
+.preview-section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.resume {
+    background: white;
+    padding: 30px;
+    min-height: 500px;
+    border: 1px solid #ddd;
+    color: #222;
+}
+
+.resume h2 {
+    color: #1d4ed8;
+}
+
+.resume h3 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.resume.modern {
+    border-top: 8px solid #2563eb;
+}
+
+.resume.classic {
+    font-family: Georgia, serif;
+    border-top: 8px solid #475569;
+}
+
+.resume.simple {
+    border-top: 8px solid #059669;
+}
+
+@media (max-width: 750px) {
+    .builder {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #resume-preview,
+    #resume-preview * {
+        visibility: visible;
+    }
+
+    #resume-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+}
+
+/* A4 Resume Formatting */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    #resume-preview {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    #resume-preview h2,
+    #resume-preview h3,
+    #resume-preview p {
+        break-inside: avoid;
+    }
+
+    button,
+    .form-section,
+    .preview-section > h2 {
+        display: none;
+    }
+}
